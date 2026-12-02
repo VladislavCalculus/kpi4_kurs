@@ -5,4 +5,5 @@ diagrams/
 /build/
 /demo-output/
 __pycache__/
+/.venv/
 *.pyc

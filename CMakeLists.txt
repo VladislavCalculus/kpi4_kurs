@@ -27,6 +27,14 @@ target_link_libraries(demo PRIVATE simulated_state mission)
 add_executable(runner app/runner.cpp)
 target_link_libraries(runner PRIVATE module)
 
+option(BUILD_GUI_SIMULATION "Build the desktop simulation bridge" ON)
+if(BUILD_GUI_SIMULATION)
+    set_target_properties(core protocol mission state module PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    add_library(simulation_bridge SHARED app/gui/simulation.cpp)
+    target_compile_features(simulation_bridge PRIVATE cxx_std_17)
+    target_link_libraries(simulation_bridge PRIVATE module)
+endif()
+
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
@@ -37,6 +45,12 @@ if(BUILD_TESTING)
     target_link_libraries(module_bridge PRIVATE module)
     add_executable(module_benchmark tools/module_benchmark.cpp)
     target_link_libraries(module_benchmark PRIVATE module)
+    if(BUILD_GUI_SIMULATION)
+        add_test(NAME python_simulation COMMAND ${CMAKE_COMMAND} -E env
+            TRAJECTORY_SIM_LIB=$<TARGET_FILE:simulation_bridge>
+            ${Python3_EXECUTABLE} -m unittest discover
+            -s ${CMAKE_CURRENT_SOURCE_DIR}/tests/python -p "test_simulation.py" -v)
+    endif()
     add_test(NAME python_module COMMAND ${CMAKE_COMMAND} -E env
         TRAJECTORY_RUNNER=$<TARGET_FILE:runner>
         TRAJECTORY_MODULE_BRIDGE=$<TARGET_FILE:module_bridge>
