@@ -35,6 +35,8 @@ if(BUILD_TESTING)
     target_link_libraries(test_bridge PRIVATE host_logging mission config simulated_state)
     add_executable(module_bridge tools/module_bridge.cpp)
     target_link_libraries(module_bridge PRIVATE module)
+    add_executable(module_benchmark tools/module_benchmark.cpp)
+    target_link_libraries(module_benchmark PRIVATE module)
     add_test(NAME python_module COMMAND ${CMAKE_COMMAND} -E env
         TRAJECTORY_RUNNER=$<TARGET_FILE:runner>
         TRAJECTORY_MODULE_BRIDGE=$<TARGET_FILE:module_bridge>

@@ -58,12 +58,16 @@ std::optional<Wgs84Position> to_wgs84(Wgs84Position origin, LocalPosition p) {
     return valid_position(result) ? std::optional<Wgs84Position>{result} : std::nullopt;
 }
 
+bool valid_guidance_config(const GuidanceConfig& c) {
+    return positive(c.minimum_segment_length.value) && positive(c.reach_radius.value) &&
+        std::isfinite(c.correction_deadband.value) && c.correction_deadband.value >= 0.0 &&
+        positive(c.minimum_lookahead.value) && positive(c.lookahead_seconds) &&
+        positive(c.cruise_speed.value) && positive(c.max_speed.value);
+}
+
 SegmentStep follow_segment(const MissionItem& from, const MissionItem& to,
                            const StateSample& sample, const GuidanceConfig& c) {
-    if (!positive(c.minimum_segment_length.value) || !positive(c.reach_radius.value) ||
-        !std::isfinite(c.correction_deadband.value) || c.correction_deadband.value < 0.0 ||
-        !positive(c.minimum_lookahead.value) || !positive(c.lookahead_seconds) ||
-        !positive(c.cruise_speed.value) || !positive(c.max_speed.value))
+    if (!valid_guidance_config(c))
         return rejected(ModuleStatus::invalid_configuration);
     const auto end = to_local(from.target, to.target);
     if (!end) return rejected(ModuleStatus::invalid_mission);

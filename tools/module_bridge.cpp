@@ -8,24 +8,34 @@
 #include <vector>
 
 namespace {
-void output(void*, const std::uint8_t* bytes, std::size_t size) {
+struct Capture { module::Module* instance = nullptr; bool report_status = false; };
+void output(void* context, const std::uint8_t* bytes, std::size_t size) {
+    const auto* capture = static_cast<Capture*>(context);
+    if (capture->report_status)
+        std::cout << "event " << static_cast<int>(capture->instance->status()) << '\n';
     std::cout << "out ";
     for (std::size_t i = 0; i < size; ++i)
         std::cout << std::hex << std::setw(2) << std::setfill('0') << unsigned(bytes[i]);
     std::cout << std::dec << '\n';
 }
 }
-int main(int argc, char**) {
+int main(int argc, char** argv) {
     module::Config config{7, 1, 9, 2, 32, core::StateSource::simulation,
                           {200000, 200000, std::nullopt, std::nullopt}, {}};
-    module::Module instance(config, argc == 1 ? output : nullptr, nullptr);
+    const std::string mode = argc > 1 ? argv[1] : "";
+    if (mode == "bad-config") config.guidance.cruise_speed.value = -1;
+    Capture capture;
+    capture.report_status = mode == "output-status";
+    module::Module instance(config, mode == "no-output" ? nullptr : output, &capture);
+    capture.instance = &instance;
     std::string line;
     while (std::getline(std::cin, line)) {
         std::istringstream input(line);
         std::string command;
         input >> command;
         module::Status result = instance.status();
-        if (command == "start") result = instance.start();
+        if (command == "status") result = instance.status();
+        else if (command == "start") result = instance.start();
         else if (command == "poll") {
             std::uint64_t now;
             if (!(input >> now)) return 2;

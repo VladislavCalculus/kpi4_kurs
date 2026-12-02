@@ -33,14 +33,22 @@ bool known_fix(core::GpsFix fix) {
 }  // namespace
 
 StateValidator::StateValidator(StateValidationConfig config)
-    : config_(config),
-      configuration_valid_(
+    : config_(config), configuration_valid_(false) {
+    configure(config);
+}
+
+bool StateValidator::configure(StateValidationConfig config) {
+    const bool valid =
           (!config.max_horizontal_accuracy ||
            (std::isfinite(config.max_horizontal_accuracy->value) &&
             config.max_horizontal_accuracy->value >= 0.0)) &&
           (!config.minimum_gps_fix ||
            *config.minimum_gps_fix == core::GpsFix::two_dimensional ||
-           *config.minimum_gps_fix == core::GpsFix::three_dimensional)) {}
+           *config.minimum_gps_fix == core::GpsFix::three_dimensional);
+    if (valid) config_ = config;
+    configuration_valid_ = valid || configuration_valid_;
+    return valid;
+}
 
 StateValidationResult StateValidator::validate(
     const core::StateSample& sample, core::MonotonicMicroseconds now) {

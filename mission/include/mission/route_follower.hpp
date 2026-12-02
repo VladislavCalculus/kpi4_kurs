@@ -13,6 +13,7 @@ class RouteFollower {
 public:
     RouteFollower(std::vector<core::MissionItem> items, core::GuidanceConfig config);
     core::SegmentStep update(const core::StateSample& validated_sample);
+    bool configure(core::GuidanceConfig config);
     std::size_t completed_segments() const { return completed_; }
     std::optional<std::uint32_t> active_segment() const;
 

@@ -44,6 +44,8 @@ using StateValidationResult =
 class StateValidator {
 public:
     explicit StateValidator(StateValidationConfig config);
+    // Reconfiguration retains accepted timestamps and therefore replay checks.
+    bool configure(StateValidationConfig config);
 
     // Accepts a candidate with times already expressed on the module's
     // monotonic clock. Only accepted samples advance per-source order.

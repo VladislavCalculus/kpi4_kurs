@@ -24,6 +24,8 @@ struct GuidanceConfig {
     MetersPerSecond max_speed{12.0};
 };
 
+bool valid_guidance_config(const GuidanceConfig& config);
+
 struct SegmentGeometry {
     Meters length;
     double progress;  // Unclamped: 0 at the start, 1 at the end.
