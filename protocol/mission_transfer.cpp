@@ -1,5 +1,7 @@
 #include <kpi4/protocol/mission_transfer.hpp>
 
+#include <cstring>
+
 namespace kpi4::protocol {
 namespace {
 
@@ -18,7 +20,15 @@ std::optional<MissionTransferEvent> decode_mission_transfer(
     if (!event.frame) {
         return std::nullopt;
     }
-    const auto& frame = *event.frame;
+    auto frame = *event.frame;
+    const auto* entry = mavlink_get_msg_entry(frame.msgid);
+    if (!entry || frame.len == 0 || frame.len > entry->max_msg_len ||
+        (frame.magic == MAVLINK_STX_MAVLINK1 && frame.len != entry->min_msg_len))
+        return std::nullopt;
+    // MAVLink2 truncates trailing zeros even inside base fields. This matters
+    // for MISSION_COUNT addressed to component 0 and accepted MISSION_ACK.
+    std::memset(_MAV_PAYLOAD_NON_CONST(&frame) + frame.len, 0, entry->max_msg_len - frame.len);
+    frame.len = entry->max_msg_len;
     const auto wrap = [&](MissionTransferPayload payload) {
         return MissionTransferEvent{event.channel, frame.sysid, frame.compid,
                                     payload};

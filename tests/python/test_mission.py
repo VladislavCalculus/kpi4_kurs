@@ -9,8 +9,8 @@ class MissionTests(unittest.TestCase):
         self.assertEqual(rows(bridge(feed(wire)), "MCOUNT"),
                          [["42", "190", "70000", "1", "2", "513", str(0xFEDCBA98)]])
 
-    def test_short_or_unrelated_ack_is_ignored(self):
-        output = bridge(feed(ack(0)), "probe mission 253 2 47",
+    def test_invalid_length_or_unrelated_ack_is_ignored(self):
+        output = bridge(feed(ack(0)), "probe mission 254 2 47",
                         "probe mission 253 3 0")
         self.assertEqual(rows(output, "PROBE"), [["ignored"], ["ignored"]])
 

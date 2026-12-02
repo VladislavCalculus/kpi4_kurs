@@ -58,7 +58,7 @@ struct MissionTransferEvent {
 };
 
 // Accepts complete, CRC-validated frames from FrameReader. Unknown message IDs
-// and payloads shorter than their MAVLink minimum length yield no event.
+// and invalid payload lengths yield no event. MAVLink2 trailing zeros are restored.
 std::optional<MissionTransferEvent> decode_mission_transfer(
     const FrameReadResult& event);
 
