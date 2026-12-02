@@ -1,9 +1,9 @@
-#include <kpi4/core/guidance.hpp>
+#include <core/guidance.hpp>
 
 #include <algorithm>
 #include <cmath>
 
-namespace kpi4::core {
+namespace core {
 namespace {
 constexpr double pi = 3.14159265358979323846;
 constexpr double radians = pi / 180.0;
@@ -110,4 +110,4 @@ SegmentStep follow_segment(const MissionItem& from, const MissionItem& to,
                                         : ModuleStatus::moving_without_correction;
     return result;
 }
-}  // namespace kpi4::core
+}  // namespace core

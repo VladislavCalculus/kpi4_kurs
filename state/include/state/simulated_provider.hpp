@@ -1,8 +1,8 @@
 #pragma once
 
-#include <kpi4/state/provider.hpp>
+#include <state/provider.hpp>
 
-namespace kpi4::state {
+namespace state {
 
 class SimulatedStateProvider final : public StateProvider {
 public:
@@ -15,4 +15,4 @@ private:
     std::optional<core::StateSample> latest_;
 };
 
-}  // namespace kpi4::state
+}  // namespace state

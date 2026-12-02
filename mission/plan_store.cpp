@@ -1,9 +1,9 @@
-#include <kpi4/mission/plan_store.hpp>
+#include <mission/plan_store.hpp>
 
 #include <limits>
 #include <utility>
 
-namespace kpi4::mission {
+namespace mission {
 namespace {
 
 bool same_source(const protocol::MissionUploadPeer& left,
@@ -77,4 +77,4 @@ bool MissionPlanStore::discard_preflight() {
     return true;
 }
 
-}  // namespace kpi4::mission
+}  // namespace mission

@@ -1,8 +1,8 @@
 #pragma once
 
-#include <kpi4/core/types.hpp>
+#include <core/types.hpp>
 
-namespace kpi4::core {
+namespace core {
 
 struct LocalPosition {
     Meters east;
@@ -44,4 +44,4 @@ struct SegmentStep {
 SegmentStep follow_segment(const MissionItem& from, const MissionItem& to,
                            const StateSample& sample, const GuidanceConfig& config);
 
-}  // namespace kpi4::core
+}  // namespace core

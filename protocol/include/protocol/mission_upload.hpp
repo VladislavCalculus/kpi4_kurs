@@ -1,14 +1,14 @@
 #pragma once
 
-#include <kpi4/core/types.hpp>
-#include <kpi4/protocol/mission_transfer.hpp>
+#include <core/types.hpp>
+#include <protocol/mission_transfer.hpp>
 
 #include <cstdint>
 #include <optional>
 #include <variant>
 #include <vector>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 struct MissionUploadPeer {
     InputChannel channel;
@@ -121,4 +121,4 @@ private:
     MissionUploadTransition retry_or_cancel(core::MonotonicMicroseconds now);
 };
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

@@ -1,11 +1,11 @@
 #pragma once
 
-#include <kpi4/core/guidance.hpp>
+#include <core/guidance.hpp>
 
 #include <cstddef>
 #include <vector>
 
-namespace kpi4::mission {
+namespace mission {
 
 // A snapshot of a route. Item 0 is the segment origin, item 1 the first goal.
 // Time/source validation belongs to the caller and must precede update().
@@ -23,4 +23,4 @@ private:
     core::ModuleStatus initial_status_{core::ModuleStatus::ready};
 };
 
-}  // namespace kpi4::mission
+}  // namespace mission

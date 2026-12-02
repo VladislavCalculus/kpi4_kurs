@@ -4,7 +4,7 @@
 #include <optional>
 #include <variant>
 
-namespace kpi4::core {
+namespace core {
 
 struct Degrees {
     double value;
@@ -101,4 +101,4 @@ struct GuidanceResult {
     ModuleStatus status;
 };
 
-}  // namespace kpi4::core
+}  // namespace core

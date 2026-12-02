@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <optional>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 enum class InputChannel : std::uint8_t {
     Unspecified,
@@ -52,4 +52,4 @@ private:
                static_cast<std::size_t>(InputChannel::ControllerX) + 1> channels_{};
 };
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

@@ -1,8 +1,8 @@
-#include <kpi4/protocol/heartbeat.hpp>
+#include <protocol/heartbeat.hpp>
 
 #include <array>
 
-namespace kpi4::protocol {
+namespace protocol {
 namespace {
 
 template <std::size_t N>
@@ -76,4 +76,4 @@ std::string_view heartbeat_state_name(std::uint8_t value) {
     return name_at(state_names, value);
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

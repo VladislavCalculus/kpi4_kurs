@@ -1,9 +1,9 @@
-#include <kpi4/protocol/estimated_position.hpp>
+#include <protocol/estimated_position.hpp>
 
 #include <cstring>
 #include <limits>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 std::optional<EstimatedPositionResult> decode_global_position_int(
     const FrameReadResult& event) {
@@ -70,4 +70,4 @@ std::optional<EstimatedPositionResult> decode_global_position_int(
     }};
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

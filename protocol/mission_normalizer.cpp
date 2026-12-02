@@ -1,10 +1,10 @@
-#include <kpi4/protocol/mission_normalizer.hpp>
+#include <protocol/mission_normalizer.hpp>
 
 #include <cmath>
 #include <limits>
 #include <optional>
 
-namespace kpi4::protocol {
+namespace protocol {
 namespace {
 
 std::optional<core::AltitudeReference> altitude_reference(std::uint8_t frame) {
@@ -60,4 +60,4 @@ MissionNormalizationResult normalize_mission_item(const MissionItemInt& item) {
     };
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

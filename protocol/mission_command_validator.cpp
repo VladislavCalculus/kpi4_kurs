@@ -1,6 +1,6 @@
-#include <kpi4/protocol/mission_command_validator.hpp>
+#include <protocol/mission_command_validator.hpp>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 MissionCommandValidationResult validate_mission_item_command(
     const MissionItemInt& item) {
@@ -11,4 +11,4 @@ MissionCommandValidationResult validate_mission_item_command(
         item.command, MissionCommandRejectReason::unsupported_in_demo_subset};
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

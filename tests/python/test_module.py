@@ -6,8 +6,8 @@ import unittest
 
 from common import ROOT, count, item, estimated, crc_x25
 
-BRIDGE = os.environ.get('KPI4_MODULE_BRIDGE', str(ROOT / 'build/kpi4_module_bridge'))
-RUNNER = os.environ.get('KPI4_RUNNER', str(ROOT / 'build/kpi4_runner'))
+BRIDGE = os.environ.get('TRAJECTORY_MODULE_BRIDGE', str(ROOT / 'build/module_bridge'))
+RUNNER = os.environ.get('TRAJECTORY_RUNNER', str(ROOT / 'build/runner'))
 
 
 def feed(data, measured=1000000, now=1000000):

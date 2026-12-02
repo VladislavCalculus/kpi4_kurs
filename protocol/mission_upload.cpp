@@ -1,12 +1,12 @@
-#include <kpi4/protocol/mission_upload.hpp>
+#include <protocol/mission_upload.hpp>
 
-#include <kpi4/protocol/mission_command_validator.hpp>
-#include <kpi4/protocol/mission_normalizer.hpp>
+#include <protocol/mission_command_validator.hpp>
+#include <protocol/mission_normalizer.hpp>
 
 #include <cstring>
 #include <utility>
 
-namespace kpi4::protocol {
+namespace protocol {
 namespace {
 
 MissionUploadPeer peer_of(const MissionTransferEvent& event) {
@@ -216,4 +216,4 @@ MissionUploadTransition MissionUploadAssembler::ingest(
     return MissionUploadCompleted{std::move(candidate)};
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

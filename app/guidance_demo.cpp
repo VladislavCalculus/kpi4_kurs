@@ -1,6 +1,6 @@
-#include <kpi4/core/guidance.hpp>
-#include <kpi4/state/simulated_provider.hpp>
-#include <kpi4/state/validator.hpp>
+#include <core/guidance.hpp>
+#include <state/simulated_provider.hpp>
+#include <state/validator.hpp>
 #include "route_demo.hpp"
 
 #include <algorithm>
@@ -13,7 +13,6 @@
 #include <string>
 
 namespace {
-using namespace kpi4;
 constexpr double dt = 0.05;
 constexpr double response_seconds = 0.5;
 constexpr double segment_length = 100.0;
@@ -119,7 +118,7 @@ int main(int argc, char** argv) {
         for (int i = 1; i < argc; ++i) {
             const std::string arg = argv[i];
             if (arg == "--help") {
-                std::cout << "Usage: kpi4_demo [--output DIRECTORY] [--wind NORTH_MPS]\n"
+                std::cout << "Usage: demo [--output DIRECTORY] [--wind NORTH_MPS]\n"
                              "       [--scenario single|route] [--speed MPS] [--offset NORTH_M]\n"
                              "       [--noise METRES] [--seed UINT32] [--fault none|stale|missing|no_fix]\n"
                              "Speed, offset, noise, seed and fault apply to route only.\n";

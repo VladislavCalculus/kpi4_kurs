@@ -1,10 +1,10 @@
 #pragma once
 
-#include <kpi4/core/types.hpp>
+#include <core/types.hpp>
 
 #include <optional>
 
-namespace kpi4::state {
+namespace state {
 
 struct SampleTimes {
     core::MonotonicMicroseconds measured_at;
@@ -21,4 +21,4 @@ public:
     virtual std::optional<core::StateSample> take_latest() = 0;
 };
 
-}  // namespace kpi4::state
+}  // namespace state

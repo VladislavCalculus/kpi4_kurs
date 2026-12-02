@@ -1,4 +1,4 @@
-#include <kpi4/config/host_config.hpp>
+#include <config/host_config.hpp>
 
 #include <algorithm>
 #include <array>
@@ -11,7 +11,7 @@
 #include <string>
 #include <utility>
 
-namespace kpi4::config {
+namespace config {
 namespace {
 
 using Fields = std::map<std::string, std::string>;
@@ -150,4 +150,4 @@ std::shared_ptr<const ConfigSnapshot> HostConfigStore::current() const {
     return current_;
 }
 
-}  // namespace kpi4::config
+}  // namespace config

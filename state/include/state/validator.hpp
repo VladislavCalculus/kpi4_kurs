@@ -1,13 +1,13 @@
 #pragma once
 
-#include <kpi4/state/provider.hpp>
+#include <state/provider.hpp>
 
 #include <array>
 #include <cstdint>
 #include <optional>
 #include <variant>
 
-namespace kpi4::state {
+namespace state {
 
 // All limits are supplied by the integration or scenario; there are no
 // implicit timing, GPS-fix, or accuracy thresholds.
@@ -61,4 +61,4 @@ private:
     std::array<std::optional<LastAccepted>, 4> last_accepted_{};
 };
 
-}  // namespace kpi4::state
+}  // namespace state

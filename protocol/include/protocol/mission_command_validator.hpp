@@ -1,11 +1,11 @@
 #pragma once
 
-#include <kpi4/protocol/mission_transfer.hpp>
+#include <protocol/mission_transfer.hpp>
 
 #include <cstdint>
 #include <variant>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 enum class SupportedMissionCommand {
     waypoint,
@@ -27,4 +27,4 @@ using MissionCommandValidationResult =
 MissionCommandValidationResult validate_mission_item_command(
     const MissionItemInt& item);
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

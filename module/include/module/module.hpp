@@ -1,15 +1,15 @@
 #pragma once
 
-#include <kpi4/mission/plan_store.hpp>
-#include <kpi4/mission/route_follower.hpp>
-#include <kpi4/state/mavlink_provider.hpp>
-#include <kpi4/state/validator.hpp>
+#include <mission/plan_store.hpp>
+#include <mission/route_follower.hpp>
+#include <state/mavlink_provider.hpp>
+#include <state/validator.hpp>
 
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 
-namespace kpi4::module {
+namespace module {
 
 // Called synchronously with one serialized MAVLink frame. The buffer is valid
 // only for the duration of the callback; the integration owns delivery.
@@ -59,4 +59,4 @@ private:
     std::optional<mission::RouteFollower> follower_;
     Status status_{Status::ready};
 };
-}  // namespace kpi4::module
+}  // namespace module

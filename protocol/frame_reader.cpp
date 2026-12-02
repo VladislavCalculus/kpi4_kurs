@@ -1,6 +1,6 @@
-#include <kpi4/protocol/frame_reader.hpp>
+#include <protocol/frame_reader.hpp>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 FrameReadResult FrameReader::consume(InputChannel channel, std::uint8_t byte) {
     auto& state = channels_[static_cast<std::size_t>(channel)];
@@ -40,4 +40,4 @@ FrameCounts FrameReader::counts(InputChannel channel) const {
     return {state.accepted, state.rejected, pending ? 1u : 0u};
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

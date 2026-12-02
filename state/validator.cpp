@@ -1,9 +1,9 @@
-#include <kpi4/state/validator.hpp>
+#include <state/validator.hpp>
 
 #include <cmath>
 #include <cstddef>
 
-namespace kpi4::state {
+namespace state {
 namespace {
 
 std::optional<std::size_t> source_index(core::StateSource source) {
@@ -132,4 +132,4 @@ StateValidationResult StateValidator::validate(
     return sample;
 }
 
-}  // namespace kpi4::state
+}  // namespace state

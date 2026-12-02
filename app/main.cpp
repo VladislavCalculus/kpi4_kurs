@@ -1,7 +1,7 @@
 #include "byte_source.hpp"
 #include "frame_log.hpp"
-#include <kpi4/protocol/frame_reader.hpp>
-#include <kpi4/protocol/heartbeat.hpp>
+#include <protocol/frame_reader.hpp>
+#include <protocol/heartbeat.hpp>
 
 #include <charconv>
 #include <chrono>
@@ -20,7 +20,7 @@ constexpr std::size_t default_chunk_size = 4096;
 constexpr std::size_t maximum_chunk_size = 65536;
 
 void print_usage(std::ostream& output) {
-    output << "Usage: kpi4_cli --input FILE|- [--chunk-size N]\n"
+    output << "Usage: cli --input FILE|- [--chunk-size N]\n"
               "Read and validate MAVLink frames. N is a 1..65536 byte maximum.\n";
 }
 
@@ -31,13 +31,13 @@ bool parse_chunk_size(std::string_view text, std::size_t& size) {
            size <= maximum_chunk_size;
 }
 
-std::string_view channel_name(kpi4::protocol::InputChannel channel) {
+std::string_view channel_name(protocol::InputChannel channel) {
     switch (channel) {
-        case kpi4::protocol::InputChannel::GroundStation:
+        case protocol::InputChannel::GroundStation:
             return "ground_station";
-        case kpi4::protocol::InputChannel::ControllerX:
+        case protocol::InputChannel::ControllerX:
             return "controller_x";
-        case kpi4::protocol::InputChannel::Unspecified:
+        case protocol::InputChannel::Unspecified:
             return "unspecified";
     }
     return "unknown";
@@ -75,14 +75,14 @@ int main(int argc, char* argv[]) {
         input = &file;
     }
 
-    kpi4::host::StreamByteSource source(*input);
+    host::StreamByteSource source(*input);
     std::vector<std::uint8_t> buffer(chunk_size);
     std::size_t total_bytes = 0;
     std::size_t chunks = 0;
     std::size_t bad_crc = 0;
     std::size_t bad_signature = 0;
     std::size_t invalid_header = 0;
-    kpi4::protocol::FrameReader reader;
+    protocol::FrameReader reader;
     while (true) {
         const auto count = source.read(buffer.data(), buffer.size());
         if (count == 0) {
@@ -96,32 +96,32 @@ int main(int argc, char* argv[]) {
         ++chunks;
         for (std::size_t i = 0; i < count; ++i) {
             const auto event = reader.consume(
-                kpi4::protocol::InputChannel::Unspecified, buffer[i]);
+                protocol::InputChannel::Unspecified, buffer[i]);
             if (event.frame) {
-                kpi4::host::write_frame_metadata(
+                host::write_frame_metadata(
                     std::cout, *event.frame, std::chrono::system_clock::now());
-                if (const auto heartbeat = kpi4::protocol::decode_heartbeat(event)) {
+                if (const auto heartbeat = protocol::decode_heartbeat(event)) {
                     std::cout << "heartbeat channel=" << channel_name(heartbeat->channel)
                               << " sysid=" << static_cast<unsigned>(heartbeat->sysid)
                               << " compid=" << static_cast<unsigned>(heartbeat->compid)
-                              << " type=" << kpi4::protocol::heartbeat_type_name(heartbeat->type)
+                              << " type=" << protocol::heartbeat_type_name(heartbeat->type)
                               << '(' << static_cast<unsigned>(heartbeat->type) << ')'
-                              << " autopilot=" << kpi4::protocol::heartbeat_autopilot_name(heartbeat->autopilot)
+                              << " autopilot=" << protocol::heartbeat_autopilot_name(heartbeat->autopilot)
                               << '(' << static_cast<unsigned>(heartbeat->autopilot) << ')'
-                              << " status=" << kpi4::protocol::heartbeat_state_name(heartbeat->system_status)
+                              << " status=" << protocol::heartbeat_state_name(heartbeat->system_status)
                               << '(' << static_cast<unsigned>(heartbeat->system_status) << ')'
                               << '\n';
                 }
             }
             if (event.rejection) {
                 switch (*event.rejection) {
-                    case kpi4::protocol::FrameRejectReason::BadCrc:
+                    case protocol::FrameRejectReason::BadCrc:
                         ++bad_crc;
                         break;
-                    case kpi4::protocol::FrameRejectReason::BadSignature:
+                    case protocol::FrameRejectReason::BadSignature:
                         ++bad_signature;
                         break;
-                    case kpi4::protocol::FrameRejectReason::InvalidHeader:
+                    case protocol::FrameRejectReason::InvalidHeader:
                         ++invalid_header;
                         break;
                 }
@@ -134,7 +134,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    const auto counts = reader.counts(kpi4::protocol::InputChannel::Unspecified);
+    const auto counts = reader.counts(protocol::InputChannel::Unspecified);
     std::cout << "bytes=" << total_bytes << " chunks=" << chunks
               << " accepted=" << counts.accepted
               << " rejected=" << counts.rejected

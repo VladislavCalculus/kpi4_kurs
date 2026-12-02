@@ -5,8 +5,8 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "fixtures"
-BRIDGE = os.environ.get("KPI4_BRIDGE", str(ROOT / "build" / "kpi4_test_bridge"))
-CLI = os.environ.get("KPI4_CLI", str(ROOT / "build" / "kpi4_cli"))
+BRIDGE = os.environ.get("TRAJECTORY_BRIDGE", str(ROOT / "build" / "test_bridge"))
+CLI = os.environ.get("TRAJECTORY_CLI", str(ROOT / "build" / "cli"))
 
 
 def fixture(name):

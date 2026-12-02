@@ -1,12 +1,12 @@
 #pragma once
 
-#include <kpi4/protocol/frame_reader.hpp>
+#include <protocol/frame_reader.hpp>
 
 #include <cstdint>
 #include <optional>
 #include <string_view>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 // These are values reported by the sender, not a verified source identity.
 struct Heartbeat {
@@ -28,4 +28,4 @@ std::string_view heartbeat_type_name(std::uint8_t value);
 std::string_view heartbeat_autopilot_name(std::uint8_t value);
 std::string_view heartbeat_state_name(std::uint8_t value);
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

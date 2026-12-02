@@ -1,9 +1,9 @@
-#include <kpi4/state/mavlink_provider.hpp>
+#include <state/mavlink_provider.hpp>
 
 #include <cmath>
 #include <utility>
 
-namespace kpi4::state {
+namespace state {
 
 MavlinkStateProvider::MavlinkStateProvider(core::StateSource source)
     : source_(source) {}
@@ -77,4 +77,4 @@ std::optional<core::StateSample> MavlinkStateProvider::take_latest() {
     return std::exchange(latest_, std::nullopt);
 }
 
-}  // namespace kpi4::state
+}  // namespace state

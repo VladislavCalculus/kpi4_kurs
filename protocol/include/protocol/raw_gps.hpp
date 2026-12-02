@@ -1,13 +1,13 @@
 #pragma once
 
-#include <kpi4/core/types.hpp>
-#include <kpi4/protocol/frame_reader.hpp>
+#include <core/types.hpp>
+#include <protocol/frame_reader.hpp>
 
 #include <cstdint>
 #include <optional>
 #include <variant>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 // Raw GNSS report. Position and altitude are reported values, not yet
 // accepted as a usable StateSample; fix and freshness checks follow later.
@@ -49,4 +49,4 @@ using RawGpsResult = std::variant<RawGps, RawGpsError>;
 // no result; malformed GPS_RAW_INT fields yield a structured error.
 std::optional<RawGpsResult> decode_gps_raw_int(const FrameReadResult& event);
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

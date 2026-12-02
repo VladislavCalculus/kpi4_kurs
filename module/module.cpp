@@ -1,9 +1,9 @@
-#include <kpi4/module/module.hpp>
+#include <module/module.hpp>
 
 #include <array>
 #include <utility>
 
-namespace kpi4::module {
+namespace module {
 Module::Module(Config config, Output output, void* context)
     : config_(config), output_(output), context_(context),
       upload_(config.system_id, config.component_id, config.max_mission_items),
@@ -96,4 +96,4 @@ Status Module::poll(core::MonotonicMicroseconds now) {
     transition(upload_.poll(now));
     return status_;
 }
-}  // namespace kpi4::module
+}  // namespace module

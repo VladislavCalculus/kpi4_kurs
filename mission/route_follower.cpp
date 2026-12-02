@@ -1,8 +1,8 @@
-#include <kpi4/mission/route_follower.hpp>
+#include <mission/route_follower.hpp>
 
 #include <utility>
 
-namespace kpi4::mission {
+namespace mission {
 namespace {
 core::SegmentStep status_only(core::ModuleStatus status,
                              std::optional<std::uint32_t> segment = std::nullopt) {
@@ -53,4 +53,4 @@ core::SegmentStep RouteFollower::update(const core::StateSample& sample) {
     }
     return status_only(core::ModuleStatus::mission_completed);
 }
-}  // namespace kpi4::mission
+}  // namespace mission

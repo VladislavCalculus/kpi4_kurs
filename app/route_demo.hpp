@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <filesystem>
 
-namespace kpi4::demo {
+namespace demo {
 enum class Fault { none, stale, missing, no_fix };
 struct RouteOptions {
     double wind{2.0};
@@ -14,4 +14,4 @@ struct RouteOptions {
     Fault fault{Fault::none};
 };
 int run_route(const std::filesystem::path& output, const RouteOptions& options);
-}  // namespace kpi4::demo
+}  // namespace demo

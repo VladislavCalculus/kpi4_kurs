@@ -1,12 +1,12 @@
 #pragma once
 
-#include <kpi4/protocol/mission_upload.hpp>
+#include <protocol/mission_upload.hpp>
 
 #include <cstdint>
 #include <memory>
 #include <variant>
 
-namespace kpi4::mission {
+namespace mission {
 
 struct MissionPlan {
     std::uint64_t version;
@@ -54,4 +54,4 @@ private:
     bool started_ = false;
 };
 
-}  // namespace kpi4::mission
+}  // namespace mission

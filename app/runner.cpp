@@ -1,4 +1,4 @@
-#include <kpi4/module/module.hpp>
+#include <module/module.hpp>
 
 #include <array>
 #include <cmath>
@@ -7,7 +7,6 @@
 #include <string>
 
 namespace {
-using namespace kpi4;
 struct Output {
     protocol::FrameReader reader;
     double north = 0, east = 0;
@@ -37,7 +36,6 @@ void feed(module::Module& module, const mavlink_message_t& message, std::uint64_
 }
 
 int main() {
-    using namespace kpi4;
     Output output;
     module::Config config{7, 1, 0, 0, 32, core::StateSource::simulation,
                           {200000, 200000, std::nullopt, std::nullopt}, {}};

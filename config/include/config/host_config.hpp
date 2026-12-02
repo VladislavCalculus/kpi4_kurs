@@ -1,6 +1,6 @@
 #pragma once
 
-#include <kpi4/state/validator.hpp>
+#include <state/validator.hpp>
 
 #include <cstdint>
 #include <istream>
@@ -9,7 +9,7 @@
 #include <string>
 #include <variant>
 
-namespace kpi4::config {
+namespace config {
 
 // Describes the meaning of a state reading, not its transport or wire format.
 enum class ReadingType {
@@ -56,4 +56,4 @@ private:
     std::shared_ptr<const ConfigSnapshot> current_;
 };
 
-}  // namespace kpi4::config
+}  // namespace config

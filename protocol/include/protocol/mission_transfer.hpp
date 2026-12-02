@@ -1,12 +1,12 @@
 #pragma once
 
-#include <kpi4/protocol/frame_reader.hpp>
+#include <protocol/frame_reader.hpp>
 
 #include <cstdint>
 #include <optional>
 #include <variant>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 struct MissionAddress {
     std::uint32_t target_system;
@@ -62,4 +62,4 @@ struct MissionTransferEvent {
 std::optional<MissionTransferEvent> decode_mission_transfer(
     const FrameReadResult& event);
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

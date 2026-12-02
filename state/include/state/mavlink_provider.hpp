@@ -1,10 +1,10 @@
 #pragma once
 
-#include <kpi4/protocol/estimated_position.hpp>
-#include <kpi4/protocol/raw_gps.hpp>
-#include <kpi4/state/provider.hpp>
+#include <protocol/estimated_position.hpp>
+#include <protocol/raw_gps.hpp>
+#include <state/provider.hpp>
 
-namespace kpi4::state {
+namespace state {
 
 class MavlinkStateProvider final : public StateProvider {
 public:
@@ -23,4 +23,4 @@ private:
     std::optional<core::StateSample> latest_;
 };
 
-}  // namespace kpi4::state
+}  // namespace state

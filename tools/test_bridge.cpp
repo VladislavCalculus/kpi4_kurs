@@ -1,19 +1,19 @@
 #include "frame_log.hpp"
-#include <kpi4/protocol/frame_reader.hpp>
-#include <kpi4/protocol/heartbeat.hpp>
-#include <kpi4/protocol/estimated_position.hpp>
-#include <kpi4/protocol/raw_gps.hpp>
-#include <kpi4/protocol/mission_command_validator.hpp>
-#include <kpi4/protocol/mission_normalizer.hpp>
-#include <kpi4/protocol/mission_transfer.hpp>
-#include <kpi4/protocol/mission_upload.hpp>
-#include <kpi4/mission/plan_store.hpp>
-#include <kpi4/mission/route_follower.hpp>
-#include <kpi4/state/mavlink_provider.hpp>
-#include <kpi4/state/simulated_provider.hpp>
-#include <kpi4/state/validator.hpp>
-#include <kpi4/config/host_config.hpp>
-#include <kpi4/core/guidance.hpp>
+#include <protocol/frame_reader.hpp>
+#include <protocol/heartbeat.hpp>
+#include <protocol/estimated_position.hpp>
+#include <protocol/raw_gps.hpp>
+#include <protocol/mission_command_validator.hpp>
+#include <protocol/mission_normalizer.hpp>
+#include <protocol/mission_transfer.hpp>
+#include <protocol/mission_upload.hpp>
+#include <mission/plan_store.hpp>
+#include <mission/route_follower.hpp>
+#include <state/mavlink_provider.hpp>
+#include <state/simulated_provider.hpp>
+#include <state/validator.hpp>
+#include <config/host_config.hpp>
+#include <core/guidance.hpp>
 #include <chrono>
 #include <cstdint>
 #include <fstream>
@@ -27,7 +27,6 @@
 #include <vector>
 
 namespace {
-using namespace kpi4;
 std::vector<std::uint8_t> from_hex(const std::string& hex) {
     if (hex.size() % 2) throw std::runtime_error("odd hex length");
     std::vector<std::uint8_t> bytes;
@@ -160,7 +159,7 @@ void emit_gps(const protocol::RawGps& value) {
 }
 
 int main() {
-    kpi4::protocol::FrameReader reader;
+    protocol::FrameReader reader;
     std::optional<mavlink_message_t> last;
     std::unique_ptr<protocol::MissionUploadAssembler> upload;
     mission::MissionPlanStore plan_store;
@@ -196,7 +195,7 @@ int main() {
                 unsigned channel;
                 std::string hex;
                 input >> channel >> hex;
-                const auto source = static_cast<kpi4::protocol::InputChannel>(channel);
+                const auto source = static_cast<protocol::InputChannel>(channel);
                 for (const auto byte : from_hex(hex)) {
                     const auto result = reader.consume(source, byte);
                     if (result.rejection)
@@ -208,16 +207,16 @@ int main() {
                                   << '\t' << f.sysid << '\t' << static_cast<unsigned>(f.compid)
                                   << '\t' << f.msgid << '\t' << static_cast<unsigned>(f.seq)
                                   << '\t' << static_cast<unsigned>(f.len) << '\t' << to_hex(f) << '\n';
-                        if (const auto heartbeat = kpi4::protocol::decode_heartbeat(result))
+                        if (const auto heartbeat = protocol::decode_heartbeat(result))
                             std::cout << "HEARTBEAT\t" << static_cast<unsigned>(heartbeat->type)
                                       << '\t' << static_cast<unsigned>(heartbeat->autopilot)
                                       << '\t' << static_cast<unsigned>(heartbeat->base_mode)
                                       << '\t' << heartbeat->custom_mode
                                       << '\t' << static_cast<unsigned>(heartbeat->system_status)
                                       << '\t' << static_cast<unsigned>(heartbeat->mavlink_version)
-                                      << '\t' << kpi4::protocol::heartbeat_type_name(heartbeat->type)
-                                      << '\t' << kpi4::protocol::heartbeat_autopilot_name(heartbeat->autopilot)
-                                      << '\t' << kpi4::protocol::heartbeat_state_name(heartbeat->system_status) << '\n';
+                                      << '\t' << protocol::heartbeat_type_name(heartbeat->type)
+                                      << '\t' << protocol::heartbeat_autopilot_name(heartbeat->autopilot)
+                                      << '\t' << protocol::heartbeat_state_name(heartbeat->system_status) << '\n';
                         if (const auto mission = protocol::decode_mission_transfer(result)) {
                             emit_mission(*mission);
                             if (upload) {
@@ -539,7 +538,7 @@ int main() {
                     std::cout << "FORMATNONE\n";
                 } else {
                     std::ostringstream out;
-                    kpi4::host::write_frame_metadata(out, *last,
+                    host::write_frame_metadata(out, *last,
                         std::chrono::system_clock::time_point{std::chrono::milliseconds{milliseconds}});
                     auto value = out.str();
                     if (!value.empty() && value.back() == '\n') value.pop_back();

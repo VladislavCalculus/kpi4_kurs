@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <istream>
 
-namespace kpi4::host {
+namespace host {
 
 class StreamByteSource {
 public:
@@ -17,4 +17,4 @@ private:
     std::istream& stream_;
 };
 
-}  // namespace kpi4::host
+}  // namespace host

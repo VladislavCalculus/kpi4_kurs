@@ -1,8 +1,8 @@
-#include <kpi4/protocol/mission_transfer.hpp>
+#include <protocol/mission_transfer.hpp>
 
 #include <cstring>
 
-namespace kpi4::protocol {
+namespace protocol {
 namespace {
 
 MissionAddress address_of(const mavlink_message_t& frame,
@@ -82,4 +82,4 @@ std::optional<MissionTransferEvent> decode_mission_transfer(
     }
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

@@ -1,8 +1,8 @@
 #include "route_demo.hpp"
 
-#include <kpi4/mission/route_follower.hpp>
-#include <kpi4/state/simulated_provider.hpp>
-#include <kpi4/state/validator.hpp>
+#include <mission/route_follower.hpp>
+#include <state/simulated_provider.hpp>
+#include <state/validator.hpp>
 
 #include <algorithm>
 #include <array>
@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 
-namespace kpi4::demo {
+namespace demo {
 namespace {
 std::ofstream file(const std::filesystem::path& path) {
     std::ofstream out(path);
@@ -181,4 +181,4 @@ int run_route(const std::filesystem::path& output, const RouteOptions& options) 
               << " fault=" << static_cast<int>(options.fault) << " result=" << (passed ? "PASS" : "FAIL") << '\n';
     return passed ? 0 : 1;
 }
-}  // namespace kpi4::demo
+}  // namespace demo

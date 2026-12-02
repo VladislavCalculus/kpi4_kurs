@@ -1,13 +1,13 @@
 #pragma once
 
-#include <kpi4/core/types.hpp>
-#include <kpi4/protocol/frame_reader.hpp>
+#include <core/types.hpp>
+#include <protocol/frame_reader.hpp>
 
 #include <cstdint>
 #include <optional>
 #include <variant>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 struct EstimatedPosition {
     InputChannel channel;
@@ -39,4 +39,4 @@ using EstimatedPositionResult =
 std::optional<EstimatedPositionResult> decode_global_position_int(
     const FrameReadResult& event);
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

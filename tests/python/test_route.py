@@ -8,7 +8,7 @@ import unittest
 
 from common import ROOT, bridge, rows
 
-DEMO = os.environ.get("KPI4_DEMO", str(ROOT / "build" / "kpi4_demo"))
+DEMO = os.environ.get("TRAJECTORY_DEMO", str(ROOT / "build" / "demo"))
 PLAN = "rinit 4 0 0 8 60 0 6 60 50 10 110 50 8"
 
 

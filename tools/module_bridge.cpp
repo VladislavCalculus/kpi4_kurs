@@ -1,4 +1,4 @@
-#include <kpi4/module/module.hpp>
+#include <module/module.hpp>
 
 #include <cstdint>
 #include <iomanip>
@@ -16,7 +16,6 @@ void output(void*, const std::uint8_t* bytes, std::size_t size) {
 }
 }
 int main(int argc, char**) {
-    using namespace kpi4;
     module::Config config{7, 1, 9, 2, 32, core::StateSource::simulation,
                           {200000, 200000, std::nullopt, std::nullopt}, {}};
     module::Module instance(config, argc == 1 ? output : nullptr, nullptr);

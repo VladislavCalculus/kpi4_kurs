@@ -12,7 +12,7 @@ from common import ROOT, bridge, rows
 # Independent WGS84 differential scales at the equator (metres/degree).
 EAST_SCALE = 111319.49079327357
 NORTH_SCALE = 110574.27582159435
-DEMO = os.environ.get("KPI4_DEMO", str(ROOT / "build" / "kpi4_demo"))
+DEMO = os.environ.get("TRAJECTORY_DEMO", str(ROOT / "build" / "demo"))
 
 
 def guide(end=(100, 0), position=(20, 10), velocity=(0, 8), **options):

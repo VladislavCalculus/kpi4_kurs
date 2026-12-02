@@ -1,9 +1,9 @@
-#include <kpi4/protocol/raw_gps.hpp>
+#include <protocol/raw_gps.hpp>
 
 #include <cstring>
 #include <limits>
 
-namespace kpi4::protocol {
+namespace protocol {
 
 std::optional<RawGpsResult> decode_gps_raw_int(const FrameReadResult& event) {
     if (!event.frame || event.frame->msgid != MAVLINK_MSG_ID_GPS_RAW_INT) {
@@ -118,4 +118,4 @@ std::optional<RawGpsResult> decode_gps_raw_int(const FrameReadResult& event) {
     return RawGpsResult{result};
 }
 
-}  // namespace kpi4::protocol
+}  // namespace protocol

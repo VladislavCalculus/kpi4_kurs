@@ -1,6 +1,6 @@
 #include "byte_source.hpp"
 
-namespace kpi4::host {
+namespace host {
 
 StreamByteSource::StreamByteSource(std::istream& stream) : stream_(stream) {}
 
@@ -23,4 +23,4 @@ bool StreamByteSource::failed() const {
     return stream_.bad();
 }
 
-}  // namespace kpi4::host
+}  // namespace host
